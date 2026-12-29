@@ -15,7 +15,6 @@ Closes #<issue>
 - [ ] `uv run pre-commit run --all-files` passes locally
 - [ ] `plugin.yaml` regenerated (`uv run python -m horae_github --manifest > plugin.yaml`) if tools or permissions changed
 - [ ] Recordings in `tests/recordings/` are synthetic (no personal data, no secret) and their diff reviewed
-- [ ] Commits carry `Graft-Agent`, `Graft-Model` and `Graft-Task` trailers
 
 ## Plugin authoring checklist
 

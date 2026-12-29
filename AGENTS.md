@@ -36,23 +36,10 @@ CI runs the same checks; the aggregate **CI OK** check must be green before merg
 - **Tests first** for behaviour: every acceptance criterion maps to at least one test.
 - Never add a network host, secret, path, intent or LLM call that is not declared and justified in the PR.
 - Never commit secrets, tokens, personal data or real hostnames. Fixtures must be synthetic.
-- Do not change `graft.yaml`, `AGENTS.md` or CI permissions unless the issue asks for it.
-
-## Commits and provenance (Graft)
-Every commit made by an agent carries Graft trailers in its last paragraph:
-
-```
-Graft-Agent: claude-code
-Graft-Model: <model id>
-Graft-Task: #<issue number>
-```
-
-Add the trailers yourself: `git commit --trailer "Graft-Agent: claude-code" --trailer "Graft-Model: <model id>" --trailer "Graft-Task: #<issue number>"`. For work tracked in another repository's issue, write it as `Graft-Task: <owner>/<repo>#<issue number>`.
+- Do not change `AGENTS.md` or CI permissions unless the issue asks for it.
 
 ## Review
-- Graft posts an intent card and applies [`graft.yaml`](graft.yaml).
-- Trivial and small low-risk changes can be approved without a human.
-- Changes touching sensitive paths (`plugin.yaml` (permissions), anything under `auth/`, workflows, `pyproject.toml` (dependencies), `uv.lock` (the pinned dependencies, including the horae-sdk commit), `.pre-commit-config.yaml`, `renovate.json`), large changes and anything Graft rates `sensitive` need the maintainer.
+- Changes touching sensitive paths (`plugin.yaml` (permissions), anything under `auth/`, workflows, `pyproject.toml` (dependencies), `uv.lock` (the pinned dependencies, including the horae-sdk commit), `.pre-commit-config.yaml`, `renovate.json`) and large changes need the maintainer.
 - Address review comments in new commits; don't force-push over reviewed commits.
 
 ## Definition of done
